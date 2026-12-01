@@ -141,3 +141,4 @@ class SokoBot:
         itemsFlat = "".join("".join(row[:width]).ljust(width) for row in itemsData[:height]).encode("ascii")
         result = self.cppLib.solve_puzzle_c(width, height, mapFlat, itemsFlat, timeLimit)
         return result.decode("ascii") if result else ""
+ 

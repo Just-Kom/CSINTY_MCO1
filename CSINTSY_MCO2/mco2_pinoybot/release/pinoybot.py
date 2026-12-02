@@ -43,6 +43,10 @@ def tag_language(tokens: List[str]) -> List[str]:
     #    Example: tags = [str(tag) for tag in predicted]
     tags = [str(tag) for tag in predicted]
 
+    # Tokens with no letters (punctuation, numbers, symbols, emojis) are OTH per the spec.
+    tags = ["OTH" if not any(c.isalpha() for c in tok) else tag
+            for tok, tag in zip(tokens, tags)]
+
     # 5. Return the list of tags
     #    return tags
     return tags
